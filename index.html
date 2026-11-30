@@ -54,7 +54,18 @@
   .id .name{font-size:29px;font-weight:700;letter-spacing:.5px;}
   .id .name .cn{color:var(--muted);font-weight:500;margin-left:10px;font-size:24px;}
   .id .title{margin-top:10px;color:var(--muted);font-size:15px;}
+  .id .affil{margin-top:5px;color:var(--accent);font-size:15px;font-weight:500;}
   .id .lab{margin-top:5px;color:var(--accent);font-size:15px;font-weight:500;}
+
+  /* ===== Footer ===== */
+  footer{
+    text-align:center;
+    padding:24px 16px 30px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .visit{display:inline-flex;align-items:center;gap:6px;}
+  .visit svg{width:15px;height:15px;fill:var(--accent);}
 
   /* ===== Sections ===== */
   main{padding:6px 50px 30px;}
@@ -152,7 +163,7 @@ var _hmt = _hmt || [];
     <div class="id">
       <div class="name">Lei Wang <span class="cn">王 磊</span></div>
       <div class="title">Ph.D. (Southeast University)</div>
-      <div class="title">Professor, Nanjing Forestry University</div>
+      <div class="affil">Professor, Nanjing Forestry University</div>
       <div class="lab">Founding Director, Data Science and Systems Science (DTripleS) Lab</div>
     </div>
   </header>
@@ -274,10 +285,25 @@ var _hmt = _hmt || [];
     </section>
 
   </main>
+
+  <footer>
+    <span class="visit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      <span id="visit-count">0</span>
+    </span>
+  </footer>
 </div>
 
 <button id="backTop" title="Back to top" aria-label="Back to top">↑</button>
 <script>
+  /* ===== Visit counter (local browser; incremented on each load) ===== */
+  (function () {
+    var key = "wang_homepage_visits";
+    var count = parseInt(localStorage.getItem(key) || "0", 10) + 1;
+    localStorage.setItem(key, String(count));
+    document.getElementById("visit-count").textContent = count;
+  })();
+
   var backTop = document.getElementById("backTop");
   window.addEventListener("scroll", function () {
     if (window.scrollY > 300) {
