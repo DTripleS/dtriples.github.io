@@ -1,162 +1,294 @@
-<html lang="en"><head>
-    <meta charset="UTF-8">
-    <title>
-        Wang's Homepage</title>
-<style id="system" type="text/css">*{margin:0;padding:0;}body {	font:13.34px helvetica,arial,freesans,clean,sans-serif;	color:black;	line-height:1.4em;	background-color: #F8F8F8;	padding: 0.7em;}p {	margin:1em 0;	line-height:1.5em;}table {	font-size:inherit;	font:100%;	margin:1em;}table th{border-bottom:1px solid #bbb;padding:.2em 1em;}table td{border-bottom:0px solid #ddd;padding:.2em 1em;}input[type=text],input[type=password],input[type=image],textarea{font:99% helvetica,arial,freesans,sans-serif;}select,option{padding:0 .25em;}optgroup{margin-top:.5em;}pre,code{font:12px Monaco,"Courier New","DejaVu Sans Mono","Bitstream Vera Sans Mono",monospace;}pre {	margin:1em 0;	font-size:12px;	background-color:#eee;	border:1px solid #ddd;	padding:5px;	line-height:1.5em;	color:#444;	overflow:auto;	-webkit-box-shadow:rgba(0,0,0,0.07) 0 1px 2px inset;	-webkit-border-radius:3px;	-moz-border-radius:3px;border-radius:3px;white-space: pre-wrap;word-wrap:break-word;}pre code {	padding:0;	font-size:12px;	background-color:#eee;	border:none;}code {	font-size:12px;	background-color:#f8f8ff;	color:#444;	padding:0 .2em;	border:1px solid #dedede;}img{border:0;max-width:100%;}abbr{border-bottom:none;}a{color:#4183c4;text-decoration:none;}a:hover{text-decoration:underline;}a code,a:link code,a:visited code{color:#4183c4;}h2,h3{margin:1em 0;}h1,h2,h3,h4,h5,h6{border:0;}h1{font-size:170%;border-top:4px solid #aaa;padding-top:.5em;margin-top:1.5em;}h1:first-child{margin-top:0;padding-top:.25em;border-top:none;}h2{font-size:150%;margin-top:1.5em;border-top:4px solid #e0e0e0;padding-top:.5em;}h3{margin-top:1em;}hr{border:1px solid #ddd;}ul{margin:1em 0 1em 2em;}ol{margin:1em 0 1em 2em;}ul li,ol li{margin-top:.5em;margin-bottom:.5em;}ul ul,ul ol,ol ol,ol ul{margin-top:0;margin-bottom:0;}blockquote{margin:1em 0;border-left:5px solid #ddd;padding-left:.6em;color:#555;}dt{font-weight:bold;margin-left:1em;}dd{margin-left:2em;margin-bottom:1em;}@media screen and (min-width: 768px) {    body {        width: 748px;        margin:10px auto;    }}</style><style id="custom" type="text/css"></style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wang's Homepage</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1e2933;
+    --muted:#5a6572;
+    --accent:#1d5f8a;
+    --accent-soft:#eaf2f8;
+    --line:#e6eaef;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Inter","Noto Sans SC",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    padding:32px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{
+    max-width:1000px;
+    margin:0 auto;
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 6px 28px rgba(20,40,60,.09);
+    overflow:hidden;
+  }
+
+  /* ===== Header ===== */
+  header{
+    display:flex;
+    gap:34px;
+    align-items:center;
+    padding:46px 50px;
+    background:linear-gradient(135deg,#f8fbfd 0%,#ecf3f8 100%);
+    border-bottom:1px solid var(--line);
+  }
+  header img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(20,40,60,.16);
+    flex-shrink:0;
+  }
+  .id .name{font-size:29px;font-weight:700;letter-spacing:.5px;}
+  .id .name .cn{color:var(--muted);font-weight:500;margin-left:10px;font-size:24px;}
+  .id .title{margin-top:10px;color:var(--muted);font-size:15px;}
+  .id .lab{margin-top:5px;color:var(--accent);font-size:15px;font-weight:500;}
+
+  /* ===== Sections ===== */
+  main{padding:6px 50px 30px;}
+  section{padding:30px 0;border-bottom:1px solid var(--line);}
+  section:last-child{border-bottom:none;}
+  h3{
+    font-size:19px;font-weight:700;color:var(--ink);
+    display:flex;align-items:center;gap:11px;
+    margin-bottom:16px;
+  }
+  h3::before{
+    content:"";width:5px;height:20px;border-radius:3px;background:var(--accent);
+  }
+  h4{font-size:15px;font-weight:600;margin:20px 0 10px;color:var(--ink);}
+  p{margin:8px 0;}
+  ul,ol{padding-left:22px;}
+  li{margin:8px 0;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .muted{color:var(--muted);}
+
+  /* ===== Publications ===== */
+  ol.pubs{list-style:none;counter-reset:pub;padding-left:0;}
+  ol.pubs li{
+    counter-increment:pub;
+    position:relative;
+    padding-left:36px;
+    margin:13px 0;
+  }
+  ol.pubs li::before{
+    content:counter(pub) ".";
+    position:absolute;left:0;top:0;
+    color:var(--accent);font-weight:600;
+  }
+  ol.pubs li .note{color:var(--muted);font-size:13.5px;}
+
+  /* ===== Contact ===== */
+  .contact li{list-style:none;padding-left:22px;position:relative;}
+  .contact li::before{
+    content:"•";position:absolute;left:4px;color:var(--accent);font-weight:700;
+  }
+
+  /* ===== Back to top ===== */
+  #backTop{
+    position:fixed;
+    right:28px;
+    bottom:32px;
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-size:20px;
+    line-height:44px;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(29,95,138,.35);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+    transition:opacity .25s ease, transform .25s ease, visibility .25s;
+    z-index:999;
+  }
+  #backTop.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  #backTop:hover{background:#164f73;}
+
+  @media (max-width:720px){
+    body{padding:14px 10px;}
+    header{flex-direction:column;text-align:center;padding:32px 24px;gap:20px;}
+    main{padding:0 24px 22px;}
+    h3::before{display:none;}
+  }
+</style>
 <script>
 var _hmt = _hmt || [];
 (function() {
   var hm = document.createElement("script");
   hm.src = "https://hm.baidu.com/hm.js?f45d881506c5fc3fb0b63f5fe74a783a";
-  var s = document.getElementsByTagName("script")[0]; 
+  var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();
-</script> 
+</script>
 </head>
-<body marginheight="0" data-new-gr-c-s-check-loaded="14.1002.0" data-gr-ext-installed="">
-    <table border="0">
-    <tbody><tr>
-       <td width="35%" valign="top" align="right">
-      <img src="lei02.jpg" width="140">
-    </td>
-    <td width="65%" align="left" valign="top">
-         <b><font size="3">Lei Wang 王 磊</font></b>
-         <p><font size="2"> Ph.D. (Southeast University), Professor, Nanjing Forestry University</font></p>
-            <font size="2"> Founding Director, Data Science and Systems Science (DTripleS) Lab </font>    
-     </td>
-  </tr>
-</tbody>
-</table>
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
-<h3>Brief CV</h3>
-<p>Lei Wang received the Ph.D. degree in computer science from Southeast University, China. Prior to this, he received B.S. and M.S. in computer science from Lanzhou University, China. He is a full professor and the founding director of Data Science and Systems Science (DTripleS) Lab with Nanjing Forestry University, China. He visited the Department of Computer Science and Engineering, The Chinese University of Hong Kong for Dec. 2018 - Dec. 2019. His research interests mainly include Services Computing, Edge Computing, Software Reliability Engineering, and Financial Big Data Analysis. His publications have appeared in international journals and popular conferences, e.g., the IEEE Transactions on Knowledge and Data Engineering, the IEEE Transactions on Software Engineering, the IEEE Transactions on Services Computing, the IEEE Transactions on Mobile Computing, the IEEE Transactions on Parallel and Distributed Systems, the Journal of Systems and Software, the Information Processing and Management, the Journal of Parallel and Distributed Computing, the Knowledge-Based Systems, the Engineering Applications of Artificial Intelligence, the Expert Systems with Applications, the Future Generation Computer Systems, the Concurrency and Computation: Practice and Experience, the Applied Intelligence, the IEEE Internet of Things Journal, ICSOC, ICWS, SCC, etc. He is a senior member of IEEE and CCF.
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
-    <h3>Correspondence</h3>
-<ul>
-<li><p>Office Address: Room C202-3, Building #11, Nanjing Forestry University, Longpan Road 159, Nanjing 210037, China</p>
-</li>
-<li><p>E-mails: leiwangchn AT 163.com; leiwang AT njfu.edu.cn</p>
-</li>
-<li><p>Tel: +86-25-85427377</p></li>
-</ul>
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
-</p>
-<h3>Selected Publications</h3>
-<ol>
-<li><p>Lei Wang, Yuting Hu, Jiyuan Liu, Xiaoyu Xia, and Zibin Zheng, "Concept Drift-Adaptive Reliability Anomaly Detection for Runtime Edge Service," IEEE Transactions on Services Computing, 2026. (Accepted) </p>
-</li>
-<li><p>Lei Wang, Jiyuan Liu, Qiang He, Feifei Chen, and Xiaoyu Xia, "Hierarchical Runtime Reliability Anomaly Detection for Edge Services Rejuvenation," IEEE Transactions on Mobile Computing, vol. 25, no. 4, pp. 5807-5823, Apr. 2026.   </p>
-</li>
-<li><p>Lei Wang, Yihan Mi, Yanan Zhang, and Jialin Zhang, "PDHG: An Ethereum phishing detection approach via heterogeneous graph transformer," Expert Systems with Applications, vol. 298, pp. 129919, 2026. </p>
-</li>
-<li><p>Lei Wang, Shuhan Chen, Xikai Zhang, and Jiyuan Liu, "Runtime reliability fractional distribution change analytics against cloud-based systems DDoS attacks," Journal of Systems and Software, vol. 220, pp. 112265, 2025. </p>
-</li>
-<li><p>Lei Wang, Hao Cheng, Zihao Sun, Aolin Tian, and Zhonglian Yang, "PSPL: A Ponzi scheme smart contracts detection approach via compressed sensing oversampling-based peephole LSTM," Future Generation Computer Systems, vol. 166, pp. 107655, 2025. </p>
-</li>
-<li><p>Hui Wu, and Lei Wang, "SEFR: A Mashup Recommendation Approach for Crossover Service Convergence," IEEE Internet of Things Journal, vol. 12, no. 20, pp. 43720-43730, 2025. </p>
-</li>
-<li><p>Lei Wang, Shuhan Chen, Feifei Chen, Qiang He, and Jiyuan Liu, "B-Detection: Runtime Reliability Anomaly Detection for MEC Services with Boosting LSTM Autoencoder," IEEE Transactions on Mobile Computing, vol. 23, no. 4, pp. 2599-2613, Apr. 2024. </p>
-</li>
-<li><p>Lei Wang, Jiyuan Liu, and Qiang He, "Concept Drift-based Checkpoint-restart for Edge Services Rejuvenation," IEEE Transactions on Services Computing, vol. 16, no. 3, pp. 1713-1725, May/Jun. 2023.</p>
-</li>
-<li><p>Lei Wang, Ming Xu, and Hao Cheng, "Phishing scams detection via temporal graph attention network in Ethereum," Information Processing and Management, vol. 60, no. 4, pp. 103412, 2023.</p>
-</li>
-<li><p>Lei Wang, Hao Cheng, Zibin Zheng, Aijun Yang, and Ming Xu, "Temporal Transaction Information-aware Ponzi Scheme Detection for Ethereum Smart Contracts," Engineering Applications of Artificial Intelligence, vol. 126, pp. 107022, 2023. </p>
-</li>
-<li><p>Lei Wang, Shuhan Chen, and Qiang He, "Concept Drift-based Runtime Reliability Anomaly Detection for Edge Services Adaptation," IEEE Transactions on Knowledge and Data Engineering, vol. 35, no. 12, pp. 12153-12166, 2023. </p>
-</li>
-<li><p>Demin Gao, Haoyu Wang, Xiuzhen Guo, Lei Wang, Weizheng Wang, Zhimeng Yin, Shuai Wang, Yunhuai Liu, Tian He, and Guan Gui, "Federated Learning Based on CTC for Heterogeneous Internet of Things," IEEE Internet of Things Journal, vol. 10, no. 24., pp. 22673-22685, Dec. 2023. </p>
-</li>
-<li><p>Demin Gao, Yunhuai Liu, Bin Hu, Lei Wang, Weiwei Chen, Yongrui Chen, and Tian He, "Time Synchronization based on Cross-Technology Communication for IoT Networks," IEEE Internet of Things Journal, vol. 10, no. 22, pp. 19753-19764, Nov. 2023. </p>
-</li>
-<li><p>Lei Wang, Qiang He, Demin Gao, Jing Wan, and Yunqiu Zhang, "Temporal-Perturbation Aware Reliability Sensitivity Measurement for Adaptive Cloud Service Selection," IEEE Transactions on Services Computing, vol. 15, no. 4, pp. 2301-2313, Jul./Aug. 2022. <br /> - A talk with the same title of this paper was invited to give at the 2021 IEEE World Congress on Services, Chicago, IL, USA, for selected TSC papers. The abstract of this talk is available at DOI: 10.1109/SERVICES51467.2021.00019.</p>
-</li>
-<li><p>Lei Wang, Yunqiu Zhang, Xubin Zheng, Qi Yu, Shuhan Chen, and Junyao Ding, "Singular value decomposition-based behavior-aware cloud service application programming interfaces recommendation for large-scale software cloud directory platforms," Concurrency and Computation: Practice and Experience, vol. 34, no. 21, 2022; e7121.  </p>
-</li>
-<li><p>Lei Wang, Jing Wan, Yunqiu Zhang, Shuhan Chen, Zhixiang Zhu, and Yuqian Tao, "Trustworthiness Two-way Games via Margin Policy in E-commerce Platforms," Applied Intelligence, vol. 52, no. 3, pp. 2671-2689, 2022. </p>
-</li>
-<li><p>Demin Gao, Lei Wang, and Bin Hu, "Spectrum Efficient Communication for Heterogeneous IoT Networks," IEEE Transactions on Network Science and Engineering, vol. 9, no. 6, pp. 3945-3955, Nov./Dec. 2022.</p>
-</li>
-<li><p>Lei Wang, Hao Cheng, Zibin Zheng, Aijun Yang, and Xiaohu Zhu, "Ponzi scheme detection via oversampling-based Long Short-Term Memory for smart contracts," Knowledge-Based Systems, vol. 228, pp. 107312, 2021.  </p>
-</li>
-<li><p>Lei Wang, Yunqiu Zhang, and Xiaohu Zhu, "Concept Drift-Aware Temporal Cloud Service APIs Recommendation for Building Composite Cloud Systems", Journal of Systems and Software, vol.174, pp. 110902, 2021. </p>
-</li>
-<li><p>Lei Wang, Yunqiu Zhang, and Shuhan Chen, "Computation Offloading via Sinkhorn's Matrix Scaling for Edge Services," IEEE Internet of Things Journal, vol. 8, no. 10, pp. 8097-8106, May 2021.</p>
-</li>
-<li><p>王磊, 张云秋, 徐丙凤, 徐逸卿. 组合云系统可靠性概念漂移在线度量方法研究. 中国科学: 信息科学, 2021, 51(9): 1438-1450.</p>
-</li>
-<li><p>Lei Wang, "Architecture-based Reliability-sensitive Criticality Measure for Fault-tolerance Cloud Applications," IEEE Transactions on Parallel and Distributed Systems, vol. 30, no. 11, pp. 2408-2421, Nov. 2019.</p>
-</li>
-<li><p>Hongbing Wang, Lei Wang, Qi Yu, and Zibin Zheng, "Learning the Evolution Regularities for BigService-Oriented Online Reliability Prediction," IEEE Transactions on Services Computing, vol. 12, no. 3, pp. 398-411, May/Jun. 2019.</p>
-</li>
-<li><p>Hongbing Wang, Lei Wang, Qi Yu, Zibin Zheng, and Zhengping Yang, "A Proactive Approach Based on Online Reliability Prediction for Adaptation of Service-oriented Systems," Journal of Parallel and Distributed Computing, vol. 114, pp.70-84, 2018.</p>
-</li>
-<li><p>Hongbing Wang, Chao Yu, Lei Wang, and Qi Yu, "Effective BigData-Space Service Selection over Trust and Heterogeneous QoS Preferences," IEEE Transactions on Services Computing, vol. 11, no. 4, pp. 644-657, Jul./Aug. 2018.</p>
-</li>
-<li><p>Hongbing Wang, Lei Wang, Qi Yu, Zibin Zheng, Athman Bouguettaya, and Michael R. Lyu, "Online Reliability Prediction via Motifs-based Dynamic Bayesian Networks for Service-Oriented Systems," IEEE Transactions on Software Engineering, vol. 43, no. 6, pp. 556-579, Jun. 2017.</p>
-</li>
-<li><p>Hongbing Wang, Zuling Kang, and Lei Wang, "Performance-Aware Cloud Resource Allocation via Fitness-enabled Auction," IEEE Transactions on Parallel and Distributed Systems, vol. 27, no. 4, pp. 1160 - 1173, Apr. 2016.</p>
-</li>
-<li><p>Hongbing Wang, Lei Wang, Qi Yu, and Zibin Zheng, "A Novel Online Reliability Prediction Approach for Service-Oriented Systems," 2014 IEEE International Conference on Web Services (ICWS 2014), pp. 582 - 589, 2014.</p>
-</li>
-<li><p>Lei Wang, Hongbing Wang, Qi Yu, Haixia Sun, and Athman Bouguettaya, "Online Reliability Time Series Prediction for Service-Oriented System of Systems," 2013 International Conference on Service-Oriented Computing (ICSOC 2013), pp. 421 - 428, 2013.</p>
-</li>
-</ol>
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
+<body>
+<div class="container">
 
-<h3>Professional Activities</h3>
-<span style="text-indent:1em"><p><h4>Reviewer for Journals</h4></p></span>
-   <ul> 
-<li><p>IEEE Transactions on Software Engineering, TSE</p></li>
-<li><p>IEEE Transactions on Services Computing, TSC</p></li>
-<li><p>IEEE Transactions on Pattern Analysis and Machine Intelligence, TPAMI</p></li>
-<li><p>IEEE Transactions on Mobile Computing, TMC</p></li>
-<li><p>IEEE Transactions on Dependable and Secure Computing, TDSC</p></li>
-<li><p>IEEE Transactions on Information Forensics & Security, TIFS</p></li>
-<li><p>ACM Transactions on Internet Technology, TOIT</p></li>
-<li><p>IEEE Transactions on Cybernetics, TCYB</p></li>
-<li><p>Information Processing and Management, IPM</p></li>
-<li><p>IEEE Transactions on Reliability, TR</p></li>
-<li><p>IEEE Transactions on Computational Social Systems, TCSS</p></li>
-<li><p>Engineering Applications of Artificial Intelligence, EAAI</p></li>
-<li><p>Knowledge-Based Systems, KBS</p></li>
-<li><p>Concurrency and Computation: Practice and Experience, CPE</p></li>
-<li><p>IEEE Transactions on Network Science and Engineering, TNSE</p></li>
-<li><p>International Journal of Web Services Research, JWSR</p></li>
-<li><p>Applied Intelligence, APIN</p></li>
-<li><p>Security and Communication Networks, SCN</p></li>
-<li><p>Wireless Communications & Mobile Computing, WCMC</p></li>
-<li><p>Applied Soft Computing, ASOC</p></li>
-<li><p>Arabian Journal for Science and Engineering</p></li>
-<li><p>Mathematical Problems in Engineering</p></li>
-<li><p>Mathematical Biosciences and Engineering</p></li>
-</ul> 
-<span style="text-indent:1em"><p><h4>Organizing Committee Membership</h4></p></span>
-     <ul>
-<li><p>IEEE International Conference on Web Services (ICWS 2023, 2024, 2025, 2026), Program Committee Member</p></li>
-<li><p>CCF 18th International Conference on Service Science (CCF ICSS 2025), Publicity Chair</p></li>
-<li><p>CCF 16th International Conference on Service Science (CCF ICSS 2023), Session Chair: Edge Services Reliability</p></li>
-<li><p>China Service 2022 (China Service 2022 中国数字服务大会), Competition Committee Chair</p></li>
-<li><p>IEEE International Conference on Edge Computing and Communications (IEEE EDGE 2022, 2023, 2024, 2025, 2026), Program Committee Member</p></li>       
-<li><p>International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom 2020, 2021, 2023, 2024), Program Committee Member</p></li>
-<li><p>The International Conference on Ubiquitous Security (UbiSec 2021, 2022, 2023), Program Committee Member </p></li>
-<li><p>CCF National Conference on Services Computing (CCF NSCS 2017 - 2022), Program Committee Member</p></li>
-<li><p>IEEE Asia-Pacific Services Computing Conference (IEEE APSCC 2014 - 2019), Program Committee Member</p></li> 
-</ul>
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
+  <!-- ===== Header ===== -->
+  <header>
+    <img src="lei02.jpg" alt="Lei Wang">
+    <div class="id">
+      <div class="name">Lei Wang <span class="cn">王 磊</span></div>
+      <div class="title">Ph.D. (Southeast University)</div>
+      <div class="title">Professor, Nanjing Forestry University</div>
+      <div class="lab">Founding Director, Data Science and Systems Science (DTripleS) Lab</div>
+    </div>
+  </header>
 
-<h3>Teaching</h3>
-<ul>
-<li><p>Data Structures and Application Algorithms (for undergraduate students)</p></li>
-<li><p>Big Data Analysis (for undergraduate students)</p></li>
-<li><p>Advanced Programming (for undergraduate students)</p></li>
-<li><p>Data Warehouse and Data Mining techniques (for graduate students)  </p></li>
-</ul>
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
+  <main>
 
-<h3>Code and Data</h3>
-<ul>
-<li><p>https://github.com/InBSLab</p></li>
-</ul>
-<HR style="FILTER: progid:DXImageTransform.Microsoft.Shadow(color:#987cb9,direction:145,strength:15)" width="100%" color=#987cb9 SIZE=3></HR>
-</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
+    <!-- ===== Brief CV ===== -->
+    <section>
+      <h3>Brief CV</h3>
+      <p>Lei Wang received the Ph.D. degree in computer science from Southeast University, China. Prior to this, he received B.S. and M.S. in computer science from Lanzhou University, China. He is a full professor and the founding director of Data Science and Systems Science (DTripleS) Lab with Nanjing Forestry University, China. He visited the Department of Computer Science and Engineering, The Chinese University of Hong Kong for Dec. 2018 - Dec. 2019. His research interests mainly include Services Computing, Edge Computing, Software Reliability Engineering, and Financial Big Data Analysis. His publications have appeared in international journals and popular conferences, e.g., the IEEE Transactions on Knowledge and Data Engineering, the IEEE Transactions on Software Engineering, the IEEE Transactions on Services Computing, the IEEE Transactions on Mobile Computing, the IEEE Transactions on Parallel and Distributed Systems, the Journal of Systems and Software, the Information Processing and Management, the Journal of Parallel and Distributed Computing, the Knowledge-Based Systems, the Engineering Applications of Artificial Intelligence, the Expert Systems with Applications, the Future Generation Computer Systems, the Concurrency and Computation: Practice and Experience, the Applied Intelligence, the IEEE Internet of Things Journal, ICSOC, ICWS, SCC, etc. He is a senior member of IEEE and CCF.</p>
+    </section>
+
+    <!-- ===== Correspondence ===== -->
+    <section>
+      <h3>Correspondence</h3>
+      <ul class="contact">
+        <li>Office Address: Room C202-3, Building #11, Nanjing Forestry University, Longpan Road 159, Nanjing 210037, China</li>
+        <li>E-mails: leiwangchn AT 163.com; leiwang AT njfu.edu.cn</li>
+        <li>Tel: +86-25-85427377</li>
+      </ul>
+    </section>
+
+    <!-- ===== Selected Publications ===== -->
+    <section>
+      <h3>Selected Publications</h3>
+      <ol class="pubs">
+        <li>Lei Wang, Yuting Hu, Jiyuan Liu, Xiaoyu Xia, and Zibin Zheng, "Concept Drift-Adaptive Reliability Anomaly Detection for Runtime Edge Service," IEEE Transactions on Services Computing, 2026. (Accepted)</li>
+        <li>Lei Wang, Jiyuan Liu, Qiang He, Feifei Chen, and Xiaoyu Xia, "Hierarchical Runtime Reliability Anomaly Detection for Edge Services Rejuvenation," IEEE Transactions on Mobile Computing, vol. 25, no. 4, pp. 5807-5823, Apr. 2026.</li>
+        <li>Lei Wang, Yihan Mi, Yanan Zhang, and Jialin Zhang, "PDHG: An Ethereum phishing detection approach via heterogeneous graph transformer," Expert Systems with Applications, vol. 298, pp. 129919, 2026.</li>
+        <li>Lei Wang, Shuhan Chen, Xikai Zhang, and Jiyuan Liu, "Runtime reliability fractional distribution change analytics against cloud-based systems DDoS attacks," Journal of Systems and Software, vol. 220, pp. 112265, 2025.</li>
+        <li>Lei Wang, Hao Cheng, Zihao Sun, Aolin Tian, and Zhonglian Yang, "PSPL: A Ponzi scheme smart contracts detection approach via compressed sensing oversampling-based peephole LSTM," Future Generation Computer Systems, vol. 166, pp. 107655, 2025.</li>
+        <li>Hui Wu, and Lei Wang, "SEFR: A Mashup Recommendation Approach for Crossover Service Convergence," IEEE Internet of Things Journal, vol. 12, no. 20, pp. 43720-43730, 2025.</li>
+        <li>Lei Wang, Shuhan Chen, Feifei Chen, Qiang He, and Jiyuan Liu, "B-Detection: Runtime Reliability Anomaly Detection for MEC Services with Boosting LSTM Autoencoder," IEEE Transactions on Mobile Computing, vol. 23, no. 4, pp. 2599-2613, Apr. 2024.</li>
+        <li>Lei Wang, Jiyuan Liu, and Qiang He, "Concept Drift-based Checkpoint-restart for Edge Services Rejuvenation," IEEE Transactions on Services Computing, vol. 16, no. 3, pp. 1713-1725, May/Jun. 2023.</li>
+        <li>Lei Wang, Ming Xu, and Hao Cheng, "Phishing scams detection via temporal graph attention network in Ethereum," Information Processing and Management, vol. 60, no. 4, pp. 103412, 2023.</li>
+        <li>Lei Wang, Hao Cheng, Zibin Zheng, Aijun Yang, and Ming Xu, "Temporal Transaction Information-aware Ponzi Scheme Detection for Ethereum Smart Contracts," Engineering Applications of Artificial Intelligence, vol. 126, pp. 107022, 2023.</li>
+        <li>Lei Wang, Shuhan Chen, and Qiang He, "Concept Drift-based Runtime Reliability Anomaly Detection for Edge Services Adaptation," IEEE Transactions on Knowledge and Data Engineering, vol. 35, no. 12, pp. 12153-12166, 2023.</li>
+        <li>Demin Gao, Haoyu Wang, Xiuzhen Guo, Lei Wang, Weizheng Wang, Zhimeng Yin, Shuai Wang, Yunhuai Liu, Tian He, and Guan Gui, "Federated Learning Based on CTC for Heterogeneous Internet of Things," IEEE Internet of Things Journal, vol. 10, no. 24., pp. 22673-22685, Dec. 2023.</li>
+        <li>Demin Gao, Yunhuai Liu, Bin Hu, Lei Wang, Weiwei Chen, Yongrui Chen, and Tian He, "Time Synchronization based on Cross-Technology Communication for IoT Networks," IEEE Internet of Things Journal, vol. 10, no. 22, pp. 19753-19764, Nov. 2023.</li>
+        <li>Lei Wang, Qiang He, Demin Gao, Jing Wan, and Yunqiu Zhang, "Temporal-Perturbation Aware Reliability Sensitivity Measurement for Adaptive Cloud Service Selection," IEEE Transactions on Services Computing, vol. 15, no. 4, pp. 2301-2313, Jul./Aug. 2022.<br><span class="note">- A talk with the same title of this paper was invited to give at the 2021 IEEE World Congress on Services, Chicago, IL, USA, for selected TSC papers. The abstract of this talk is available at DOI: 10.1109/SERVICES51467.2021.00019.</span></li>
+        <li>Lei Wang, Yunqiu Zhang, Xubin Zheng, Qi Yu, Shuhan Chen, and Junyao Ding, "Singular value decomposition-based behavior-aware cloud service application programming interfaces recommendation for large-scale software cloud directory platforms," Concurrency and Computation: Practice and Experience, vol. 34, no. 21, 2022; e7121.</li>
+        <li>Lei Wang, Jing Wan, Yunqiu Zhang, Shuhan Chen, Zhixiang Zhu, and Yuqian Tao, "Trustworthiness Two-way Games via Margin Policy in E-commerce Platforms," Applied Intelligence, vol. 52, no. 3, pp. 2671-2689, 2022.</li>
+        <li>Demin Gao, Lei Wang, and Bin Hu, "Spectrum Efficient Communication for Heterogeneous IoT Networks," IEEE Transactions on Network Science and Engineering, vol. 9, no. 6, pp. 3945-3955, Nov./Dec. 2022.</li>
+        <li>Lei Wang, Hao Cheng, Zibin Zheng, Aijun Yang, and Xiaohu Zhu, "Ponzi scheme detection via oversampling-based Long Short-Term Memory for smart contracts," Knowledge-Based Systems, vol. 228, pp. 107312, 2021.</li>
+        <li>Lei Wang, Yunqiu Zhang, and Xiaohu Zhu, "Concept Drift-Aware Temporal Cloud Service APIs Recommendation for Building Composite Cloud Systems", Journal of Systems and Software, vol.174, pp. 110902, 2021.</li>
+        <li>Lei Wang, Yunqiu Zhang, and Shuhan Chen, "Computation Offloading via Sinkhorn's Matrix Scaling for Edge Services," IEEE Internet of Things Journal, vol. 8, no. 10, pp. 8097-8106, May 2021.</li>
+        <li>王磊, 张云秋, 徐丙凤, 徐逸卿. 组合云系统可靠性概念漂移在线度量方法研究. 中国科学: 信息科学, 2021, 51(9): 1438-1450.</li>
+        <li>Lei Wang, "Architecture-based Reliability-sensitive Criticality Measure for Fault-tolerance Cloud Applications," IEEE Transactions on Parallel and Distributed Systems, vol. 30, no. 11, pp. 2408-2421, Nov. 2019.</li>
+        <li>Hongbing Wang, Lei Wang, Qi Yu, and Zibin Zheng, "Learning the Evolution Regularities for BigService-Oriented Online Reliability Prediction," IEEE Transactions on Services Computing, vol. 12, no. 3, pp. 398-411, May/Jun. 2019.</li>
+        <li>Hongbing Wang, Lei Wang, Qi Yu, Zibin Zheng, and Zhengping Yang, "A Proactive Approach Based on Online Reliability Prediction for Adaptation of Service-oriented Systems," Journal of Parallel and Distributed Computing, vol. 114, pp.70-84, 2018.</li>
+        <li>Hongbing Wang, Chao Yu, Lei Wang, and Qi Yu, "Effective BigData-Space Service Selection over Trust and Heterogeneous QoS Preferences," IEEE Transactions on Services Computing, vol. 11, no. 4, pp. 644-657, Jul./Aug. 2018.</li>
+        <li>Hongbing Wang, Lei Wang, Qi Yu, Zibin Zheng, Athman Bouguettaya, and Michael R. Lyu, "Online Reliability Prediction via Motifs-based Dynamic Bayesian Networks for Service-Oriented Systems," IEEE Transactions on Software Engineering, vol. 43, no. 6, pp. 556-579, Jun. 2017.</li>
+        <li>Hongbing Wang, Zuling Kang, and Lei Wang, "Performance-Aware Cloud Resource Allocation via Fitness-enabled Auction," IEEE Transactions on Parallel and Distributed Systems, vol. 27, no. 4, pp. 1160 - 1173, Apr. 2016.</li>
+        <li>Hongbing Wang, Lei Wang, Qi Yu, and Zibin Zheng, "A Novel Online Reliability Prediction Approach for Service-Oriented Systems," 2014 IEEE International Conference on Web Services (ICWS 2014), pp. 582 - 589, 2014.</li>
+        <li>Lei Wang, Hongbing Wang, Qi Yu, Haixia Sun, and Athman Bouguettaya, "Online Reliability Time Series Prediction for Service-Oriented System of Systems," 2013 International Conference on Service-Oriented Computing (ICSOC 2013), pp. 421 - 428, 2013.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Professional Activities ===== -->
+    <section>
+      <h3>Professional Activities</h3>
+      <h4>Reviewer for Journals</h4>
+      <ul>
+        <li>IEEE Transactions on Software Engineering, TSE</li>
+        <li>IEEE Transactions on Services Computing, TSC</li>
+        <li>IEEE Transactions on Pattern Analysis and Machine Intelligence, TPAMI</li>
+        <li>IEEE Transactions on Mobile Computing, TMC</li>
+        <li>IEEE Transactions on Dependable and Secure Computing, TDSC</li>
+        <li>IEEE Transactions on Information Forensics &amp; Security, TIFS</li>
+        <li>ACM Transactions on Internet Technology, TOIT</li>
+        <li>IEEE Transactions on Cybernetics, TCYB</li>
+        <li>Information Processing and Management, IPM</li>
+        <li>IEEE Transactions on Reliability, TR</li>
+        <li>IEEE Transactions on Computational Social Systems, TCSS</li>
+        <li>Engineering Applications of Artificial Intelligence, EAAI</li>
+        <li>Knowledge-Based Systems, KBS</li>
+        <li>Concurrency and Computation: Practice and Experience, CPE</li>
+        <li>IEEE Transactions on Network Science and Engineering, TNSE</li>
+        <li>International Journal of Web Services Research, JWSR</li>
+        <li>Applied Intelligence, APIN</li>
+        <li>Security and Communication Networks, SCN</li>
+        <li>Wireless Communications &amp; Mobile Computing, WCMC</li>
+        <li>Applied Soft Computing, ASOC</li>
+        <li>Arabian Journal for Science and Engineering</li>
+        <li>Mathematical Problems in Engineering</li>
+        <li>Mathematical Biosciences and Engineering</li>
+      </ul>
+      <h4>Organizing Committee Membership</h4>
+      <ul>
+        <li>IEEE International Conference on Web Services (ICWS 2023, 2024, 2025, 2026), Program Committee Member</li>
+        <li>CCF 18th International Conference on Service Science (CCF ICSS 2025), Publicity Chair</li>
+        <li>CCF 16th International Conference on Service Science (CCF ICSS 2023), Session Chair: Edge Services Reliability</li>
+        <li>China Service 2022 (China Service 2022 中国数字服务大会), Competition Committee Chair</li>
+        <li>IEEE International Conference on Edge Computing and Communications (IEEE EDGE 2022, 2023, 2024, 2025, 2026), Program Committee Member</li>
+        <li>International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom 2020, 2021, 2023, 2024), Program Committee Member</li>
+        <li>The International Conference on Ubiquitous Security (UbiSec 2021, 2022, 2023), Program Committee Member</li>
+        <li>CCF National Conference on Services Computing (CCF NSCS 2017 - 2022), Program Committee Member</li>
+        <li>IEEE Asia-Pacific Services Computing Conference (IEEE APSCC 2014 - 2019), Program Committee Member</li>
+      </ul>
+    </section>
+
+    <!-- ===== Teaching ===== -->
+    <section>
+      <h3>Teaching</h3>
+      <ul>
+        <li>Data Structures and Application Algorithms (for undergraduate students)</li>
+        <li>Big Data Analysis (for undergraduate students)</li>
+        <li>Advanced Programming (for undergraduate students)</li>
+        <li>Data Warehouse and Data Mining techniques (for graduate students)</li>
+      </ul>
+    </section>
+
+    <!-- ===== Code and Data ===== -->
+    <section>
+      <h3>Code and Data</h3>
+      <ul>
+        <li><a href="https://github.com/InBSLab">https://github.com/InBSLab</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<button id="backTop" title="Back to top" aria-label="Back to top">↑</button>
+<script>
+  var backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 300) {
+      backTop.classList.add("show");
+    } else {
+      backTop.classList.remove("show");
+    }
+  });
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
