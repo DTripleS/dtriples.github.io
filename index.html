@@ -287,23 +287,16 @@ var _hmt = _hmt || [];
   </main>
 
   <footer>
-    <span class="visit">
+    <span class="visit" id="busuanzi_container_site_pv">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-      <span id="visit-count">0</span>
+      <span id="busuanzi_value_site_pv">0</span>
     </span>
   </footer>
 </div>
 
 <button id="backTop" title="Back to top" aria-label="Back to top">↑</button>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
-  /* ===== Visit counter (local browser; incremented on each load) ===== */
-  (function () {
-    var key = "wang_homepage_visits";
-    var count = parseInt(localStorage.getItem(key) || "0", 10) + 1;
-    localStorage.setItem(key, String(count));
-    document.getElementById("visit-count").textContent = count;
-  })();
-
   var backTop = document.getElementById("backTop");
   window.addEventListener("scroll", function () {
     if (window.scrollY > 300) {
